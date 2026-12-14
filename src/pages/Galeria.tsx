@@ -2,48 +2,50 @@ import React, { useState } from 'react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import { X } from 'lucide-react';
+import { usePrefs } from '../lib/prefs';
 
 const images = [
   {
-    url: '/burban.jpeg',
+    url: '/drive/cayenne-frente-34.jpg',
     title: 'Master Safe Armoring'
   },
   {
-    url: '/IMG_4561.JPG',
+    url: '/drive/tahoe-frente-34.jpg',
     title: 'Master Safe Armoring'
   },
   {
-    url: '/IMG_4525.JPG',
+    url: '/drive/escalade-frente-34.jpg',
     title: 'Master Safe Armoring'
   },
   {
-    url: '/IMG_2739.JPG',
+    url: '/drive/cayenne-coupe-trasera.jpg',
     title: 'Master Safe Armoring'
   },
   {
-    url: '/IMG_2414.JPG',
+    url: '/drive/cayenne-interior.jpg',
     title: 'Master Safe Armoring'
   },
   {
-    url: '/IMG_1531.JPG',
+    url: '/drive/tahoe-interior-techo.jpg',
     title: 'Master Safe Armoring'
   },
   {
-    url: '/IMG_2753.JPG',
+    url: '/drive/tahoe-quinta-puerta.jpg',
     title: 'Master Safe Armoring'
   },
   {
-    url: '/IMG_1551.JPG',
+    url: '/drive/cayenne-lateral-1.jpg',
     title: 'Master Safe Armoring'
   },
   {
-    url: '/IMG_2263.JPG',
+    url: '/drive/escalade-interior.jpg',
     title: 'Master Safe Armoring'
   }
 ];
 
 const Galeria = () => {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
+  const { t } = usePrefs();
 
   return (
     <div className="bg-brand-green min-h-screen">
@@ -82,6 +84,7 @@ const Galeria = () => {
           <button
             onClick={() => setSelectedImage(null)}
             className="absolute top-8 right-8 text-white hover:opacity-75 transition-opacity"
+            aria-label={t('Cerrar', 'Close')}
           >
             <X size={32} />
           </button>

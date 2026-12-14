@@ -4,6 +4,34 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Tema. Los valores son canales RGB para que Tailwind pueda aplicar opacidad
+   (bg-brand-green/50). El tema oscuro es el original del sitio. */
+:root {
+  --c-green: 15 48 38;       /* #0F3026 */
+  --c-green-dark: 10 31 25;  /* #0A1F19 */
+  --c-green-mid: 22 67 47;   /* #16432F */
+  --c-fg: 255 255 255;
+  color-scheme: dark;
+}
+
+/* Tema claro: fondos claros y texto en el verde de marca. */
+[data-theme='light'] {
+  --c-green: 244 244 244;      /* #f4f4f4 */
+  --c-green-dark: 255 255 255;
+  --c-green-mid: 229 235 231;
+  --c-fg: 15 48 38;
+  color-scheme: light;
+}
+
+/* Bloques con foto o video de fondo: se quedan en oscuro en ambos temas
+   para que el texto blanco se siga leyendo sobre la imagen. */
+.on-photo {
+  --c-green: 15 48 38;
+  --c-green-dark: 10 31 25;
+  --c-green-mid: 22 67 47;
+  --c-fg: 255 255 255;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -36,6 +64,22 @@
   animation-delay: 300ms;
 }
 
+/* Quien pide menos movimiento ve el contenido sin desplazamientos. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in {
+    animation: none;
+    opacity: 1;
+  }
+
+  .animate-scroll {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
 body {
   @apply antialiased bg-brand-green text-white font-light;
 }
@@ -48,6 +92,8 @@ html {
 /* Brand typography styles */
 .brand-heading {
   @apply font-light tracking-[0.2em] uppercase text-white;
+  /* Último recurso: una palabra que no quepa se parte en vez de salirse. */
+  overflow-wrap: anywhere;
 }
 
 .brand-subheading {
@@ -58,9 +104,33 @@ html {
   @apply font-light tracking-wide text-white/80;
 }
 
+/* Etiqueta pequeña sobre las columnas del pie (Navegación, Contacto) */
+.eyebrow {
+  @apply block text-xs uppercase tracking-[0.3em] text-white/60;
+}
+
+/* Celulares angostos: con el espaciado completo, palabras largas como
+   "CARACTERÍSTICAS" no caben en una línea. */
+@media (max-width: 480px) {
+  .brand-heading {
+    letter-spacing: 0.1em;
+  }
+
+  .brand-heading.text-3xl {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+}
+
 /* Brand buttons */
 .brand-button {
-  @apply px-8 py-3 border border-white text-white hover:bg-white hover:text-brand-green transition-colors duration-300 text-sm tracking-wider uppercase;
+  @apply px-8 py-3 border border-white text-white hover:bg-white hover:text-brand-green text-sm tracking-wider uppercase;
+  transition: background-color 200ms ease, color 200ms ease,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.brand-button:active {
+  transform: scale(0.97);
 }
 
 /* Brand navigation */

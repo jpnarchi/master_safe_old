@@ -1,68 +1,45 @@
-import React from 'react';
-import { Shield, Car, Gauge, AppWindow as Window, Wrench, Lock } from 'lucide-react';
+import { usePrefs } from '../lib/prefs';
+import { zones } from '../data/blindaje';
 
-interface Feature {
-  icon: React.ElementType;
-  title: string;
-  description: string;
-}
-
-const features: Feature[] = [
-  {
-    icon: Shield,
-    title: 'Puertas',
-    description: 'Protegidas con secciones contra impactos de 45° y 90° a base de aramida de 13 capas y acero balístico en contra chapas.'
-  },
-  {
-    icon: Car,
-    title: 'Postes',
-    description: 'Reforzados con placas de acero las cuales se colocan a medida de cada vehículo, permitiendo su adaptabilidad y que el vehículo conserve originalidad.'
-  },
-  {
-    icon: Gauge,
-    title: 'Run flats',
-    description: 'Un neumático Run Flat es un neumático reforzado que permite seguir rodando durante una cierta distancia (80 km) y a una cierta velocidad (80 km/h).'
-  },
-  {
-    icon: Window,
-    title: 'Cristales',
-    description: 'Utilizamos el mejor cristal blindado a nivel mundial, PG PRODUCTS con su tecnología SUPER SLIM, GLASS GUARD Y STEEL GLASS.'
-  },
-  {
-    icon: Wrench,
-    title: 'Radiador',
-    description: 'Placa de acero balistico que permite recibir impactos y no comprometer el radiador.'
-  },
-  {
-    icon: Lock,
-    title: 'Pared fuego',
-    description: 'Separa el motor de la cabina, se protege uniendo placas de acero balístico.'
-  }
-];
+// "Características de seguridad" de la portada (punto 2 de AST-11).
+// Recuadros compactos: ícono y nombre en una línea, descripción debajo.
+// El ícono brilla al pasar el cursor. Los textos salen de src/data/blindaje.ts.
 
 const FeatureGrid = () => {
+  const { t } = usePrefs();
+
   return (
-    <section className="py-24 bg-brand-green-dark">
+    <section className="py-20 bg-brand-green-dark">
       <div className="container mx-auto px-4 md:px-8">
-        <h2 className="text-3xl brand-heading text-center mb-16">
-          CARACTERÍSTICAS DE SEGURIDAD
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {features.map((feature, index) => (
+        <div className="text-center mb-12">
+          <div className="mx-auto mb-8 h-px w-16 bg-white/40" />
+          <h2 className="text-3xl brand-heading mb-6">
+            {t('CARACTERÍSTICAS DE SEGURIDAD', 'SAFETY FEATURES')}
+          </h2>
+          <p className="text-lg brand-subheading max-w-2xl mx-auto">
+            {t(
+              'Seis puntos críticos del vehículo, protegidos sin alterar su diseño original.',
+              'Six critical points of the vehicle, protected without altering its original design.'
+            )}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10">
+          {zones.map((feature) => (
             <div
-              key={index}
-              className="bg-brand-green-mid p-8 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300"
+              key={feature.id}
+              className="group bg-brand-green-dark p-6 md:p-7 transition-colors duration-200 hover:bg-brand-green"
             >
-              <feature.icon
-                size={32}
-                className="text-white mb-6"
-              />
-              <h3 className="text-xl brand-heading mb-4">
-                {feature.title}
-              </h3>
-              <p className="brand-text">
-                {feature.description}
-              </p>
+              <div className="mb-3 flex items-center gap-3">
+                <feature.icon
+                  size={22}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                  className="flex-shrink-0 text-white/70 transition-[color,filter] duration-200 group-hover:text-white group-hover:[filter:drop-shadow(0_0_6px_rgba(255,255,255,0.85))]"
+                />
+                <h3 className="text-base brand-heading">{t(...feature.title)}</h3>
+              </div>
+              <p className="brand-text text-sm leading-relaxed">{t(...feature.description)}</p>
             </div>
           ))}
         </div>
