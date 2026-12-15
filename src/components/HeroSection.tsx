@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
+import { usePrefs } from '../lib/prefs';
 
 const HeroSection = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
+  const { t } = usePrefs();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,7 +17,7 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <section className="relative h-[95vh] w-full bg-brand-green-dark overflow-hidden">
+    <section className="on-photo relative h-[95vh] min-h-[520px] max-h-[960px] w-full bg-brand-green-dark overflow-hidden">
       <div className="absolute inset-0 w-full h-full bg-brand-green-dark">
         <video
           autoPlay
@@ -34,7 +36,7 @@ const HeroSection = () => {
 
       <div className="absolute bottom-16 md:bottom-20 left-4 md:left-12 text-white">
         <p className="text-xs md:text-sm tracking-widest mb-4 opacity-0 animate-fade-in">
-          BLINDAJE MÁS LIGERO DEL MERCADO
+          {t('BLINDAJE MÁS LIGERO DEL MERCADO', 'THE LIGHTEST ARMORING ON THE MARKET')}
         </p>
         <img
           src="/logo.png"
